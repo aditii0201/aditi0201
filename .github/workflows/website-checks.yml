@@ -1,0 +1,40 @@
+name: Portfolio website checks
+
+on:
+  push:
+    paths:
+      - 'docs/**'
+      - 'tests/test_website.py'
+      - '.github/workflows/website-checks.yml'
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'tests/test_website.py'
+      - '.github/workflows/website-checks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  website-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate pages, links, sitemap, and privacy
+        run: python3 tests/test_website.py
+      - name: Check JavaScript syntax
+        run: |
+          node --check docs/site.js
+          node --check docs/lab.js
+      - name: Verify public resume content
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+          pdftotext docs/assets/Aditi_Singh_Baghel_Public_Resume.pdf /tmp/public-resume.txt
+          grep -q 'Aditi Singh Baghel' /tmp/public-resume.txt
+          if grep -Eiq '@(gmail\.com|ethara\.ai)|\+91[[:space:]]*[0-9]{10}' /tmp/public-resume.txt; then
+            echo 'Unexpected private contact information'
+            exit 1
+          fi
