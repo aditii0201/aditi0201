@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="90" viewBox="0 0 920 90" role="img" aria-labelledby="title">
+<title id="title">Exploring models, evaluating intelligence, building reliable AI.</title>
+<style>
+  .panel{fill:#f1f6fb;stroke:#c9d9e7}.primary{fill:#10243b}.secondary{fill:#435d72}.accent{fill:#087f81}.line{stroke:#087f81}.dot{fill:#087f81}
+  @media(prefers-color-scheme:dark){.panel{fill:#101e30;stroke:#31475b}.primary{fill:#f1f6fb}.secondary{fill:#a9c0d4}.accent{fill:#68e0d5}.line{stroke:#68e0d5}.dot{fill:#68e0d5}}
+</style>
+<style>
+.reveal{animation:type 4s steps(58,end) both}
+@keyframes type{from{width:0px}to{width:760px}}
+@media(prefers-reduced-motion:reduce){.reveal{animation:none;width:760px}}
+</style>
+<rect class="panel" x="1" y="1" width="918" height="88" rx="16"/>
+<defs><clipPath id="typing"><rect class="reveal" x="40" y="0" width="760" height="90"/></clipPath></defs>
+<text class="accent" x="40" y="53" font-family="monospace" font-size="20" clip-path="url(#typing)">Exploring models · Evaluating intelligence · Building AI</text>
+</svg>

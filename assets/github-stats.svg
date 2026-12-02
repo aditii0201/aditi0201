@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="160" viewBox="0 0 920 160" role="img" aria-labelledby="title"><title id="title">GitHub activity</title><style>
+  .panel{fill:#f1f6fb;stroke:#c9d9e7}.primary{fill:#10243b}.secondary{fill:#435d72}.accent{fill:#087f81}.line{stroke:#087f81}.dot{fill:#087f81}
+  @media(prefers-color-scheme:dark){.panel{fill:#101e30;stroke:#31475b}.primary{fill:#f1f6fb}.secondary{fill:#a9c0d4}.accent{fill:#68e0d5}.line{stroke:#68e0d5}.dot{fill:#68e0d5}}
+</style><rect x="1" y="1" width="918" height="158" rx="18" class="panel"/><text x="35" y="49" class="primary" font-family="Arial,sans-serif" font-size="23" font-weight="bold">GitHub activity</text><text x="35" y="86" class="secondary" font-family="Arial,sans-serif" font-size="16">Statistics will appear after the first successful refresh.</text></svg>
