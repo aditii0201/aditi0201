@@ -1,21 +1,3 @@
-# Personal portfolio website
+# Portfolio maintenance
 
-The static site lives in `docs/index.html`. It is self-contained, with embedded CSS and JavaScript and no build step, tracking scripts, or third-party fonts.
-
-## Preview locally
-
-From the repository root:
-
-```sh
-python3 -m http.server 8000 --directory docs
-```
-
-Open http://localhost:8000.
-
-## Publish with GitHub Pages
-
-In this personal repository, open Settings → Pages. Under Build and deployment, choose Deploy from a branch, select `main` and the `/docs` directory, then Save. Once GitHub reports a successful deployment, the expected project site URL is https://aditii0201.github.io/aditi0201/.
-
-## Maintain
-
-Update the research project cards and replace the Planned labels only when corresponding work is public. Add confirmed professional social or portfolio contact links in the Connect section. No company credentials, contact email, or proprietary materials are included. The site supports light/dark themes, project category filtering, mobile navigation, and reduced-motion preferences.
+GitHub Pages source: main /docs. The website is static, uses shared local CSS and JavaScript, and does not require a build. Run `python3 -m http.server 8000 --directory docs` for a local preview. Run `python3 tests/test_website.py` for static checks. The public resume PDF was generated separately from the supplied resume and omits the phone and email. The blog contains labeled educational drafts; papers are suggested reading, not a completed reading record. Lab simulations use synthetic data and no external APIs. Project architecture and descriptions are grounded in the resume; actual source code, metrics, and screenshots are not claimed or invented. The sitemap assumes the current GitHub Pages project URL. GitHub Pages project sites cannot independently control the host-root robots.txt; submit the sitemap directly if needed.

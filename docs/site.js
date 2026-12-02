@@ -1,0 +1,11 @@
+(function(){"use strict";
+const root=document.documentElement, theme=document.getElementById("theme-toggle"), menu=document.getElementById("menu-toggle"), nav=document.getElementById("navlinks");
+function sync(){if(!theme)return;const dark=root.dataset.theme==="dark";theme.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme");theme.title=theme.getAttribute("aria-label");const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?"#101c19":"#f5f6f1"}sync();
+if(theme)theme.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("portfolio-theme",root.dataset.theme)}catch(e){}sync()});
+function close(){if(!nav||!menu)return;nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label","Open navigation")}
+if(menu&&nav){menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation":"Open navigation")});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){close();menu.focus()}})}
+const filters=Array.from(document.querySelectorAll("[data-filter]")),cards=Array.from(document.querySelectorAll("[data-category]")),summary=document.getElementById("filter-summary");
+filters.forEach(b=>b.addEventListener("click",()=>{const value=b.dataset.filter;filters.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));let shown=0;cards.forEach(c=>{const visible=value==="all"||c.dataset.category.split(" ").includes(value);c.hidden=!visible;if(visible)shown++});if(summary)summary.textContent="Showing "+shown+" matching item"+(shown===1?".":"s.")}));
+const print=document.getElementById("print-resume");if(print)print.addEventListener("click",()=>{document.querySelectorAll("details").forEach(d=>d.open=true);window.print()});
+const toggle=document.getElementById("expand-resume");if(toggle)toggle.addEventListener("click",()=>{const ds=Array.from(document.querySelectorAll("details"));const open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);toggle.textContent=open?"Collapse details":"Expand details"});
+})();
