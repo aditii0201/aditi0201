@@ -1,0 +1,36 @@
+name: Refresh profile activity
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out personal repository
+        uses: actions/checkout@v4
+      - name: Refresh public activity
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/update_activity.py
+      - name: Commit changed activity files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/github-stats.svg assets/contribution-snake.svg
+          if git diff --cached --quiet; then
+            echo "No activity changes"
+            exit 0
+          fi
+          git commit -m "Refresh profile activity"
+          git push
